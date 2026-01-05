@@ -19,7 +19,7 @@ function naitaTabel()
     while ($paring->fetch()) {
         echo "<tr>
                 <td>{$president}</td>
-                <td>{$punktid}</td>              
+                <td>{$punktid}</td>         
                 <td><a href='?lisa1punkt=$id'>+ 1 punkt</a></td>
               </tr>";
     }
