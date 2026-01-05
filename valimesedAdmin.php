@@ -122,7 +122,9 @@ if(isset($_REQUEST['nulliks'])){
         Avalik
     </label>
     <br>
+    <br>
     <input type="submit" value="Lisa President">
 </form>
 </body>
 </html>
+
