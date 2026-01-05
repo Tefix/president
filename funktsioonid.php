@@ -9,3 +9,18 @@ function lisapunk($id){
         $paring->execute();
         header("Location:" . $_SERVER['PHP_SELF']);
 }
+
+function naitaTabel()
+{
+    global $connect;
+    $paring = $connect->prepare("SELECT id,president,pilt,punktid, lisamisaeg FROM valimised WHERE avalik=1");
+    $paring->bind_result($id, $president, $pilt, $punktid, $lisamisaeg);
+    $paring->execute();
+    while ($paring->fetch()) {
+        echo "<tr>
+                <td>{$president}</td>
+                <td>{$punktid}</td>              
+                <td><a href='?lisa1punkt=$id'>+ 1 punkt</a></td>
+              </tr>";
+    }
+}
