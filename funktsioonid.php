@@ -8,5 +8,4 @@ function lisapunk($id){
         $paring->bind_param("i", $id);
         $paring->execute();
         header("Location:" . $_SERVER['PHP_SELF']);
-        $connect->$close();
 }
