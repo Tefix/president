@@ -3,13 +3,13 @@ require ('funktsioonid.php');
 //päringud
 if(isset($_REQUEST['lisa1punkt'])) {
     lisapunk($_REQUEST['lisa1punkt']);
-    header("Location" . $_SERVER['PHP_SELF']);
+    header("Location: " . $_SERVER['PHP_SELF']);
     exit();
 }
 //päring lisaPresident funktsiooni otsimisekd
 if(!empty($_REQUEST['presidentNimi'])) {
-    lisaPresident($_REQUEST['presidentNimi'], $_REQUEST['Pilt']);
-    header("Location" . $_SERVER['PHP_SELF']);
+    lisaPresident($_REQUEST['presidentNimi'], $_REQUEST['Pilt'], $_REQUEST['punktid']);
+    header("Location: " . $_SERVER['PHP_SELF']);
     exit();
 }
 ?>
@@ -42,6 +42,8 @@ if(!empty($_REQUEST['presidentNimi'])) {
     <label for="Pilt">Presidenti Pilt:</label>
     <textarea name="Pilt" id="Pilt"></textarea>
     <br>
+    <label for="punktid">Punktid:</label>
+    <input type="number" name="punktid" id="punktid">
     <input type="submit" value="Lisa President">
 </form>
 </body>
