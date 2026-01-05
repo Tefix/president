@@ -6,6 +6,12 @@ if(isset($_REQUEST['lisa1punkt'])) {
     header("Location" . $_SERVER['PHP_SELF']);
     exit();
 }
+//päring lisaPresident funktsiooni otsimisekd
+if(!empty($_REQUEST['presidentNimi'])) {
+    lisaPresident($_REQUEST['presidentNimi'], $_REQUEST['Pilt']);
+    header("Location" . $_SERVER['PHP_SELF']);
+    exit();
+}
 ?>
 <!doctype html>
 <html lang="en">
@@ -29,5 +35,14 @@ if(isset($_REQUEST['lisa1punkt'])) {
     naitaTabel();
     ?>
 </table>
+<form action="?">
+    <label for="presidentNimi">President Nimi:</label>
+    <input type="text" name="presidentNimi" id="presidentNimi">
+    <br>
+    <label for="Pilt">Presidenti Pilt:</label>
+    <textarea name="Pilt" id="Pilt"></textarea>
+    <br>
+    <input type="submit" value="Lisa President">
+</form>
 </body>
 </html>
