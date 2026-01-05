@@ -24,3 +24,12 @@ function naitaTabel()
               </tr>";
     }
 }
+// uue presidenti lisamine INSERT
+function lisaPresident(){
+    global $connect;
+    $paring = $connect->prepare("
+    insert into valimised(president,pilt,lisamisaeg) values (?,?,now())");
+    $paring->bind_param("ss", $_REQUEST['presidentNimi'], $_REQUEST['Pilt']);
+    $paring->execute();
+    $paring->close();
+}
