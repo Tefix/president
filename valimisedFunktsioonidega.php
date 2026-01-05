@@ -1,5 +1,11 @@
 <?php
-require ('funktsioonid.php')
+require ('funktsioonid.php');
+//päringud
+if(isset($_REQUEST['lisa1punkt'])) {
+    lisapunk($_REQUEST['lisa1punkt']);
+    header("Location" . $_SERVER['PHP_SELF']);
+    exit();
+}
 ?>
 <!doctype html>
 <html lang="en">
